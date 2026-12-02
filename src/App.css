@@ -1,0 +1,149 @@
+:root {
+  --bg: #14110f;
+  --surface: #1f1a17;
+  --surface-2: #29221e;
+  --surface-3: #332a24;
+  --border: #44382f;
+  --text: #f5efe6;
+  --text-soft: #d6cbbd;
+  --muted: #a3968a;
+  --accent: #e0a84f;
+  --accent-soft: rgba(224, 168, 79, 0.14);
+  --error: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.app-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.search-button {
+  padding: 14px 32px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1c1308;
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(224, 168, 79, 0.3);
+  transition: background 0.15s, transform 0.1s;
+}
+
+.search-button:hover:not(:disabled) {
+  background: #ecbd6d;
+}
+
+.search-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.search-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.feedback {
+  min-height: 28px;
+  margin-bottom: 16px;
+}
+
+.feedback-loading {
+  color: var(--accent);
+}
+
+.feedback-error {
+  color: var(--error);
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.panel-title {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.panel-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.filter-input {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+@media (max-width: 820px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .app {
+    padding: 24px 16px;
+  }
+
+  .app-title {
+    font-size: 1.6rem;
+  }
+}
